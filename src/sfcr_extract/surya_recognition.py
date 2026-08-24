@@ -55,3 +55,27 @@ def recognize_page(page_image: Image.Image, layout_result, predictor=None) -> li
         text = "" if (block.skipped or block.error) else _html_to_text(block.html)
         candidates.append(OcrCandidate(text, ENGINE_NAME, confidence=block.confidence))
     return candidates
+
+
+def recognize_regions(image: Image.Image, bboxes: list, predictor=None) -> list[OcrCandidate]:
+    """OCR an arbitrary flat list of regions in one image (e.g. table cells).
+
+    `recognize_page` needs a real Surya LayoutResult; this builds a synthetic
+    one (label "Text" so nothing gets skipped) and delegates to it, keeping
+    every region in a single batched request set like the block-mode API
+    requires.
+    """
+    from surya.layout.schema import LayoutBox, LayoutResult
+
+    if not bboxes:
+        return []
+
+    w, h = image.size
+    layout_result = LayoutResult(
+        bboxes=[
+            LayoutBox(polygon=list(bbox), label="Text", raw_label="Text", position=i, count=0)
+            for i, bbox in enumerate(bboxes)
+        ],
+        image_bbox=[0.0, 0.0, float(w), float(h)],
+    )
+    return recognize_page(image, layout_result, predictor)
