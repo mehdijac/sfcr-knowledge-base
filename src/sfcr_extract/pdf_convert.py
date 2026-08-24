@@ -34,13 +34,13 @@ def pdf_to_images(pdf_path: str | Path, dpi: int = PDF_RENDER_DPI) -> list[Image
 def _pdf_to_images_fitz(pdf_path: str | Path, dpi: int = PDF_RENDER_DPI) -> list[Image.Image]:
     import io
 
-    import fitz  # PyMuPDF
+    import pymupdf
 
     zoom = dpi / 72
-    matrix = fitz.Matrix(zoom, zoom)
+    matrix = pymupdf.Matrix(zoom, zoom)
 
     pages = []
-    with fitz.open(str(pdf_path)) as doc:
+    with pymupdf.open(str(pdf_path)) as doc:
         for page in doc:
             pix = page.get_pixmap(matrix=matrix)
             pages.append(Image.open(io.BytesIO(pix.tobytes("ppm"))).copy())

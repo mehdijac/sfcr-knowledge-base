@@ -42,10 +42,17 @@ notebook.
 ### System dependencies
 
 ```bash
-brew install tesseract poppler
+brew install tesseract poppler llama.cpp
 ```
 
-(On a Linux GPU VM: `apt-get install -y tesseract-ocr poppler-utils`.)
+(On a Linux GPU VM: `apt-get install -y tesseract-ocr poppler-utils`, plus
+`llama.cpp` — see https://github.com/ggml-org/llama.cpp/releases or build
+from source.)
+
+`llama.cpp` is required because Surya's layout model now runs as a local
+GGUF model served through `llama-server`; on first run it downloads the
+model weights (~a few GB) from Hugging Face into `~/.cache/huggingface`.
+Set `HF_TOKEN` to avoid unauthenticated-request rate limits.
 
 ### Python environment
 
