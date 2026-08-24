@@ -42,8 +42,12 @@ notebook.
 ### System dependencies
 
 ```bash
-brew install tesseract poppler llama.cpp
+brew install tesseract tesseract-lang poppler llama.cpp
 ```
+
+(`tesseract-lang` adds the French traineddata — Tesseract is run with
+`lang="fra+eng"`; without it, French text is OCR'd as English and comes out
+noticeably worse.)
 
 (On a Linux GPU VM: `apt-get install -y tesseract-ocr poppler-utils`, plus
 `llama.cpp` — see https://github.com/ggml-org/llama.cpp/releases or build

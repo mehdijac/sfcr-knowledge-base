@@ -26,11 +26,25 @@ def get_easyocr_reader(langs: tuple[str, ...] = tuple(DEFAULT_OCR_LANGS)):
     return easyocr.Reader(list(langs))
 
 
+# Longest whitespace-separated token beyond which text is treated as OCR
+# garbage rather than real content. Tesseract occasionally fails to insert
+# spaces across dot-leader runs (table-of-contents lines like "Section ....
+# 12"), producing one 100+ character token; real French/English text in this
+# corpus never exceeds ~30 chars for its longest word.
+_MAX_PLAUSIBLE_WORD_LEN = 40
+
+
+def is_degenerate_text(text: str) -> bool:
+    """True if `text` looks like OCR garbage rather than real content."""
+    words = text.split()
+    return bool(words) and max(len(w) for w in words) > _MAX_PLAUSIBLE_WORD_LEN
+
+
 def tesseract_text(image: Image.Image) -> str:
     import pytesseract
 
     try:
-        return pytesseract.image_to_string(image, config="--psm 6").strip()
+        return pytesseract.image_to_string(image, lang="fra+eng", config="--psm 6").strip()
     except Exception:
         logger.warning("Tesseract failed on block", exc_info=True)
         return ""

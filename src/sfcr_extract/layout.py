@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 from PIL import Image, ImageDraw
 
-from sfcr_extract.ocr_engines import easyocr_text, get_easyocr_reader, tesseract_text
+from sfcr_extract.ocr_engines import easyocr_text, get_easyocr_reader, is_degenerate_text, tesseract_text
 from sfcr_extract.pdf_convert import pdf_to_images
 
 logger = logging.getLogger(__name__)
@@ -50,7 +50,16 @@ def process_single_page(page_image: Image.Image, page_num: int, predictor, easyo
 
         tess_text = tesseract_text(block_image)
         easy_text = easyocr_text(block_image, easyocr_reader)
-        best_text = tess_text if len(tess_text) > len(easy_text) else easy_text
+        # Prefer the longer transcription, but never one flagged as garbage
+        # over a clean one (Tesseract can turn TOC dot-leaders into a huge
+        # run-on token that "wins" on length despite being unreadable).
+        tess_bad, easy_bad = is_degenerate_text(tess_text), is_degenerate_text(easy_text)
+        if tess_bad and not easy_bad:
+            best_text = easy_text
+        elif easy_bad and not tess_bad:
+            best_text = tess_text
+        else:
+            best_text = tess_text if len(tess_text) > len(easy_text) else easy_text
 
         blocks.append(
             {
