@@ -10,8 +10,12 @@ and on a GPU VM without changes.
 For each insurer PDF, three stages run in sequence (`sfcr_extract/pipeline.py`):
 
 1. **Layout + block OCR** (`layout.py`) — render every page to an image,
-   detect layout blocks with Surya, OCR each block with both Tesseract and
-   EasyOCR, keep the longer result. Produces `pdf_analysis_complete.csv` and
+   detect layout blocks with Surya, then OCR each block with an engine
+   ensemble (`ocr_arbiter.py`): Surya's own recognition model first (shares
+   the layout model's already-running server, so free to compute), falling
+   back to Tesseract then EasyOCR when Surya skips a block (pictures,
+   diagrams) or returns nothing usable. Produces `pdf_analysis_complete.csv`
+   (with each engine's raw output plus `best_engine`/`best_text`) and
    per-page visualizations.
 2. **Table cropping** (`table_crop.py`) — read that CSV, crop out every block
    labeled `Table` into its own PNG.

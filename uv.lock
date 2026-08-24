@@ -1699,6 +1699,7 @@ name = "sfcr-extract"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "beautifulsoup4" },
     { name = "easyocr" },
     { name = "numpy" },
     { name = "opencv-python" },
@@ -1714,6 +1715,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "beautifulsoup4", specifier = ">=4.12" },
     { name = "easyocr", specifier = ">=1.7" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "opencv-python", specifier = ">=4.10" },

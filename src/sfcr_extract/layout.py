@@ -1,9 +1,12 @@
-"""Stage 1: layout detection (Surya) + per-block OCR (Tesseract + EasyOCR).
+"""Stage 1: layout detection (Surya) + per-block OCR ensemble.
 
 Mirrors `analyze_pdf_simple` from the original prod-sfcr notebook: render
-each PDF page, detect layout blocks, OCR every block with both engines, and
-keep whichever text is longer. Output is one CSV of blocks plus page
-visualizations, per insurer.
+each PDF page, detect layout blocks, OCR every block, and keep the best
+reading. Three engines feed the arbiter (`ocr_arbiter.pick_best`), in
+priority order: Surya's own recognition model (purpose-built VLM OCR, and
+free to compute — it shares layout detection's already-running server),
+then Tesseract, then EasyOCR as fallbacks. Output is one CSV of blocks plus
+page visualizations, per insurer.
 """
 
 from __future__ import annotations
@@ -16,8 +19,10 @@ from pathlib import Path
 import pandas as pd
 from PIL import Image, ImageDraw
 
-from sfcr_extract.ocr_engines import easyocr_text, get_easyocr_reader, is_degenerate_text, tesseract_text
+from sfcr_extract.ocr_arbiter import OcrCandidate, pick_best
+from sfcr_extract.ocr_engines import easyocr_text, get_easyocr_reader, tesseract_text
 from sfcr_extract.pdf_convert import pdf_to_images
+from sfcr_extract.surya_recognition import get_recognition_predictor, recognize_page
 
 logger = logging.getLogger(__name__)
 
@@ -40,8 +45,13 @@ def get_layout_predictor():
     return LayoutPredictor()
 
 
-def process_single_page(page_image: Image.Image, page_num: int, predictor, easyocr_reader) -> list[dict]:
+def process_single_page(
+    page_image: Image.Image, page_num: int, predictor, easyocr_reader, recognition_predictor
+) -> list[dict]:
     prediction = predictor([page_image])[0]
+    # One batched call for every block on the page — recognize_page() can't be
+    # called per-block, it needs the full page + layout result together.
+    surya_candidates = recognize_page(page_image, prediction, recognition_predictor)
 
     blocks = []
     for i, box in enumerate(prediction.bboxes):
@@ -50,16 +60,11 @@ def process_single_page(page_image: Image.Image, page_num: int, predictor, easyo
 
         tess_text = tesseract_text(block_image)
         easy_text = easyocr_text(block_image, easyocr_reader)
-        # Prefer the longer transcription, but never one flagged as garbage
-        # over a clean one (Tesseract can turn TOC dot-leaders into a huge
-        # run-on token that "wins" on length despite being unreadable).
-        tess_bad, easy_bad = is_degenerate_text(tess_text), is_degenerate_text(easy_text)
-        if tess_bad and not easy_bad:
-            best_text = easy_text
-        elif easy_bad and not tess_bad:
-            best_text = tess_text
-        else:
-            best_text = tess_text if len(tess_text) > len(easy_text) else easy_text
+        surya_cand = surya_candidates[i]
+
+        best = pick_best(
+            [surya_cand, OcrCandidate(tess_text, "tesseract"), OcrCandidate(easy_text, "easyocr")]
+        )
 
         blocks.append(
             {
@@ -72,12 +77,15 @@ def process_single_page(page_image: Image.Image, page_num: int, predictor, easyo
                 "width": bbox[2] - bbox[0],
                 "height": bbox[3] - bbox[1],
                 "area": (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]),
+                "surya_text": surya_cand.text,
                 "tesseract_text": tess_text,
                 "easyocr_text": easy_text,
-                "best_text": best_text,
+                "best_text": best.text,
+                "best_engine": best.engine,
+                "surya_char_count": len(surya_cand.text),
                 "tesseract_char_count": len(tess_text),
                 "easyocr_char_count": len(easy_text),
-                "has_text": len(best_text) > 0,
+                "has_text": len(best.text) > 0,
             }
         )
 
@@ -126,10 +134,16 @@ def create_summary_report(df: pd.DataFrame, output_dir: Path) -> None:
     lines.append(page_stats.to_string())
 
     lines += ["", "OCR ENGINE COMPARISON:"]
+    surya_ok = (df["surya_char_count"] > 0).sum()
     tess_ok = (df["tesseract_char_count"] > 0).sum()
     easy_ok = (df["easyocr_char_count"] > 0).sum()
+    lines.append(f"Surya successful extractions: {surya_ok}/{len(df)} ({surya_ok / len(df) * 100:.1f}%)")
     lines.append(f"Tesseract successful extractions: {tess_ok}/{len(df)} ({tess_ok / len(df) * 100:.1f}%)")
     lines.append(f"EasyOCR successful extractions: {easy_ok}/{len(df)} ({easy_ok / len(df) * 100:.1f}%)")
+
+    lines += ["", "WINNING ENGINE (chosen as best_text):"]
+    for engine, count in df["best_engine"].value_counts().items():
+        lines.append(f"  {engine}: {count} ({count / len(df) * 100:.1f}%)")
 
     (output_dir / "summary_report.txt").write_text("\n".join(lines))
 
@@ -141,13 +155,16 @@ def process_pdf_complete(pdf_path: str | Path, output_dir: Path) -> pd.DataFrame
 
     pages = pdf_to_images(pdf_path)
     predictor = get_layout_predictor()
+    recognition_predictor = get_recognition_predictor()
     easyocr_reader = get_easyocr_reader()
 
     all_blocks = []
     for page_num, page_image in enumerate(pages, start=1):
         page_image.save(output_dir / "page_images" / f"page_{page_num:03d}.jpg")
 
-        page_blocks = process_single_page(page_image, page_num, predictor, easyocr_reader)
+        page_blocks = process_single_page(
+            page_image, page_num, predictor, easyocr_reader, recognition_predictor
+        )
         all_blocks.extend(page_blocks)
         create_page_visualization(page_image, page_blocks, page_num, output_dir)
 
