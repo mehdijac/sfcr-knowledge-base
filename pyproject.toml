@@ -1,0 +1,29 @@
+[project]
+name = "sfcr-extract"
+version = "0.1.0"
+description = "OCR pipeline to extract text and tables from insurer SFCR reports (Surya layout/table detection + Tesseract/EasyOCR)"
+readme = "README.md"
+authors = [
+    { name = "Mehdi Yacoubi" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "surya-ocr>=0.14",
+    "easyocr>=1.7",
+    "pytesseract>=0.3.13",
+    "pdf2image>=1.17",
+    "pymupdf>=1.24",
+    "opencv-python>=4.10",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "pillow>=10.4",
+    "openpyxl>=3.1",
+    "torch>=2.2",
+]
+
+[project.scripts]
+sfcr-extract = "sfcr_extract:main"
+
+[build-system]
+requires = ["uv_build>=0.9.10,<0.10.0"]
+build-backend = "uv_build"

@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Data: SFCR PDFs are large and not meant to live in the repo
+Assureurs/**/*.pdf
+
+# Pipeline outputs (CSV, xlsx, page images, visualizations)
+output/
+
+# EasyOCR / Surya / torch model caches, if ever pointed at the repo
+*.pt
+*.pth
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
