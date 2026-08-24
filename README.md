@@ -134,9 +134,19 @@ Vast.ai RTX 4090 instance (Ubuntu 24.04, CUDA 12.8 preinstalled):
        --exclude='output' --exclude='Assureurs' \
        ./ root@<IP>:/workspace/sfcr-extract/
    ```
+   Then sync the PDFs separately (they're gitignored, and usually you only
+   want a subset rather than the whole `Assureurs/` tree):
+   ```bash
+   rsync -az -e "ssh -p <PORT>" ./Assureurs/ root@<IP>:/workspace/sfcr-extract/Assureurs/
+   ```
 4. Install system deps + build `llama-server` with CUDA (see above), then
    `uv sync` inside `/workspace/sfcr-extract`.
-5. `TORCH_DEVICE=cuda uv run sfcr-extract run test.pdf --insurer FOO -v`.
+5. `TORCH_DEVICE=cuda uv run sfcr-extract run Assureurs/2023/AXA.pdf --insurer AXA -v`
+   (or `run-year 2023` for every PDF in a year folder).
+6. Pull the results back down to your Mac:
+   ```bash
+   rsync -az -e "ssh -p <PORT>" root@<IP>:/workspace/sfcr-extract/output/ ./output/
+   ```
 
 Manage the instance when done:
 - **Stop** halts GPU billing but keeps the disk (still billed) — use this if
