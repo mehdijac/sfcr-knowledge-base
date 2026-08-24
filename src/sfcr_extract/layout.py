@@ -9,6 +9,7 @@ visualizations, per insurer.
 from __future__ import annotations
 
 import logging
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -19,6 +20,14 @@ from sfcr_extract.ocr_engines import easyocr_text, get_easyocr_reader, tesseract
 from sfcr_extract.pdf_convert import pdf_to_images
 
 logger = logging.getLogger(__name__)
+
+# Surya's layout model is VLM-backed and auto-picks a serving backend: vllm
+# (spawned via Docker) on CUDA hosts, llamacpp (a local llama-server binary)
+# elsewhere. The vllm/Docker path fails on unprivileged containers (e.g. any
+# rented Vast.ai/RunPod instance) since Docker-in-Docker isn't available
+# there. We only ever provide a llama-server binary, so pin that backend
+# unconditionally rather than let auto-detection pick a path that can't work.
+os.environ.setdefault("SURYA_INFERENCE_BACKEND", "llamacpp")
 
 _BLOCK_COLORS = ["red", "blue", "green", "orange", "purple", "brown", "pink", "cyan"]
 
