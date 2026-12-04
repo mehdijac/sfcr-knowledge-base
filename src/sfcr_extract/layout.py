@@ -62,9 +62,7 @@ def process_single_page(
         easy_text = easyocr_text(block_image, easyocr_reader)
         surya_cand = surya_candidates[i]
 
-        best = pick_best(
-            [surya_cand, OcrCandidate(tess_text, "tesseract"), OcrCandidate(easy_text, "easyocr")]
-        )
+        best = pick_best([surya_cand, OcrCandidate(tess_text, "tesseract"), OcrCandidate(easy_text, "easyocr")])
 
         blocks.append(
             {
@@ -93,7 +91,9 @@ def process_single_page(
     return blocks
 
 
-def create_page_visualization(page_image: Image.Image, page_blocks: list[dict], page_num: int, output_dir: Path) -> None:
+def create_page_visualization(
+    page_image: Image.Image, page_blocks: list[dict], page_num: int, output_dir: Path
+) -> None:
     img_copy = page_image.copy()
     draw = ImageDraw.Draw(img_copy)
 
@@ -127,9 +127,7 @@ def create_summary_report(df: pd.DataFrame, output_dir: Path) -> None:
         lines.append(f"  {layout_type}: {count}")
 
     lines += ["", "PAGE STATISTICS:"]
-    page_stats = df.groupby("page_number").agg(
-        {"block_id": "count", "has_text": "sum", "area": "mean"}
-    ).round(1)
+    page_stats = df.groupby("page_number").agg({"block_id": "count", "has_text": "sum", "area": "mean"}).round(1)
     page_stats.columns = ["Total_Blocks", "Blocks_With_Text", "Avg_Block_Area"]
     lines.append(page_stats.to_string())
 
@@ -162,9 +160,7 @@ def process_pdf_complete(pdf_path: str | Path, output_dir: Path) -> pd.DataFrame
     for page_num, page_image in enumerate(pages, start=1):
         page_image.save(output_dir / "page_images" / f"page_{page_num:03d}.jpg")
 
-        page_blocks = process_single_page(
-            page_image, page_num, predictor, easyocr_reader, recognition_predictor
-        )
+        page_blocks = process_single_page(page_image, page_num, predictor, easyocr_reader, recognition_predictor)
         all_blocks.extend(page_blocks)
         create_page_visualization(page_image, page_blocks, page_num, output_dir)
 

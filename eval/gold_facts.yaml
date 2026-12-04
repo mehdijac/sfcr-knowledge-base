@@ -1,0 +1,70 @@
+# Gold key figures, hand-checked against the source text of each report.
+# value: euros (amounts) or a fraction (ratios). pages: where the figure is stated.
+# Only figures the report states explicitly are listed (e.g. SCOR Europe's MCR
+# coverage ratio is never written out, so it is not here).
+# COFACE: the SFCR is a single group + solo report; the headline (p.8) is the
+# group figure, which is what we keep. Groups have no MCR, so none is listed.
+facts:
+  # --- Allianz Vie 2022 (k€) ---
+  - {doc_id: allianz-2022, metric: solvency_ratio, unit: ratio, value: 1.44, pages: [7, 73]}
+  - {doc_id: allianz-2022, metric: scr, unit: EUR, value: 2808449000, pages: [7, 68, 69, 83, 85, 88]}
+  - {doc_id: allianz-2022, metric: eligible_own_funds_scr, unit: EUR, value: 4030626000, pages: [7, 85]}
+  - {doc_id: allianz-2022, metric: mcr, unit: EUR, value: 911109000, pages: [7, 69, 83, 85, 88]}
+  - {doc_id: allianz-2022, metric: mcr_ratio, unit: ratio, value: 4.02, pages: [7]}
+  # --- Allianz Vie 2023 (k€) ---
+  - {doc_id: allianz-2023, metric: solvency_ratio, unit: ratio, value: 1.59, pages: [7]}
+  - {doc_id: allianz-2023, metric: scr, unit: EUR, value: 2799444000, pages: [7, 89]}
+  - {doc_id: allianz-2023, metric: eligible_own_funds_scr, unit: EUR, value: 4452522000, pages: [7]}
+  - {doc_id: allianz-2023, metric: mcr, unit: EUR, value: 951915000, pages: [7, 89]}
+  - {doc_id: allianz-2023, metric: mcr_ratio, unit: ratio, value: 4.64, pages: [7]}
+  # --- AXA SA 2022 (M€) ---
+  - {doc_id: axa-2022, metric: solvency_ratio, unit: ratio, value: 2.54, pages: [9, 10, 68]}
+  - {doc_id: axa-2022, metric: scr, unit: EUR, value: 22961000000, pages: [10, 68, 69]}
+  - {doc_id: axa-2022, metric: eligible_own_funds_scr, unit: EUR, value: 58317000000, pages: [9, 10, 65, 67]}
+  - {doc_id: axa-2022, metric: mcr, unit: EUR, value: 5740000000, pages: [69]}
+  - {doc_id: axa-2022, metric: mcr_ratio, unit: ratio, value: 8.37, pages: [69]}
+  # --- Cardif Assurance Vie 2022 (M€) ---
+  - {doc_id: bnp-2022, metric: solvency_ratio, unit: ratio, value: 2.07, pages: [6, 62]}
+  - {doc_id: bnp-2022, metric: scr, unit: EUR, value: 6358000000, pages: [6, 61]}
+  - {doc_id: bnp-2022, metric: eligible_own_funds_scr, unit: EUR, value: 13176000000, pages: [6]}
+  - {doc_id: bnp-2022, metric: mcr, unit: EUR, value: 2054000000, pages: [6, 61]}
+  - {doc_id: bnp-2022, metric: mcr_ratio, unit: ratio, value: 5.91, pages: [6, 62]}
+  # --- Cardif Assurance Vie 2023 (M€) ---
+  - {doc_id: bnp-2023, metric: solvency_ratio, unit: ratio, value: 2.34, pages: [6, 60]}
+  - {doc_id: bnp-2023, metric: scr, unit: EUR, value: 5152000000, pages: [6, 59]}
+  - {doc_id: bnp-2023, metric: eligible_own_funds_scr, unit: EUR, value: 12046000000, pages: [6]}
+  - {doc_id: bnp-2023, metric: mcr, unit: EUR, value: 2214000000, pages: [6, 59]}
+  - {doc_id: bnp-2023, metric: mcr_ratio, unit: ratio, value: 4.97, pages: [6, 60]}
+  # --- CAMCA Mutuelle 2023 (k€; tables on p.39 are [2022 | 2023]) ---
+  - {doc_id: camca-2023, metric: solvency_ratio, unit: ratio, value: 3.57, pages: [4, 34, 39]}
+  - {doc_id: camca-2023, metric: scr, unit: EUR, value: 209428000, pages: [4, 34, 39, 44, 47, 48]}
+  - {doc_id: camca-2023, metric: eligible_own_funds_scr, unit: EUR, value: 748123000, pages: [4, 38, 39]}
+  - {doc_id: camca-2023, metric: mcr, unit: EUR, value: 52357000, pages: [39, 44, 48]}
+  - {doc_id: camca-2023, metric: mcr_ratio, unit: ratio, value: 14.29, pages: [39]}
+  # --- Groupe Coface 2023 (M€, group scope) ---
+  - {doc_id: coface-2023, metric: solvency_ratio, unit: ratio, value: 1.99, pages: [8, 9]}
+  - {doc_id: coface-2023, metric: scr, unit: EUR, value: 1300000000, pages: [87]}
+  - {doc_id: coface-2023, metric: eligible_own_funds_scr, unit: EUR, value: 2580000000, pages: [79]}
+  # --- Generali Vie 2023 (M€) ---
+  - {doc_id: generali-2023, metric: solvency_ratio, unit: ratio, value: 1.505, pages: [9, 84]}
+  - {doc_id: generali-2023, metric: scr, unit: EUR, value: 3908000000, pages: [79]}
+  - {doc_id: generali-2023, metric: eligible_own_funds_scr, unit: EUR, value: 5882200000, pages: [9, 78, 84]}
+  - {doc_id: generali-2023, metric: mcr, unit: EUR, value: 1706000000, pages: [79]}
+  - {doc_id: generali-2023, metric: mcr_ratio, unit: ratio, value: 3.155, pages: [9, 84]}
+  # --- Groupe Groupama 2023 (k€) ---
+  - {doc_id: groupama-2023, metric: solvency_ratio, unit: ratio, value: 2.67, pages: [64, 67, 71]}
+  - {doc_id: groupama-2023, metric: scr, unit: EUR, value: 5443456000, pages: [64, 67]}
+  - {doc_id: groupama-2023, metric: eligible_own_funds_scr, unit: EUR, value: 14537512000, pages: [64, 67]}
+  - {doc_id: groupama-2023, metric: mcr, unit: EUR, value: 3576040000, pages: [64, 67, 71]}
+  - {doc_id: groupama-2023, metric: mcr_ratio, unit: ratio, value: 3.70, pages: [64, 67, 71]}
+  # --- MAIF 2023 (k€) ---
+  - {doc_id: maif-2023, metric: solvency_ratio, unit: ratio, value: 2.05, pages: [94]}
+  - {doc_id: maif-2023, metric: scr, unit: EUR, value: 2308477000, pages: [93, 94]}
+  - {doc_id: maif-2023, metric: eligible_own_funds_scr, unit: EUR, value: 4733705000, pages: [94, 107]}
+  - {doc_id: maif-2023, metric: mcr, unit: EUR, value: 577119000, pages: [94]}
+  - {doc_id: maif-2023, metric: mcr_ratio, unit: ratio, value: 8.20, pages: [94, 95]}
+  # --- SCOR Europe SE 2023 (k€) ---
+  - {doc_id: scor-2023, metric: solvency_ratio, unit: ratio, value: 0.77, pages: [72]}
+  - {doc_id: scor-2023, metric: scr, unit: EUR, value: 61630000, pages: [72, 75, 88, 90, 91]}
+  - {doc_id: scor-2023, metric: eligible_own_funds_scr, unit: EUR, value: 47194000, pages: [72, 88]}
+  - {doc_id: scor-2023, metric: mcr, unit: EUR, value: 15408000, pages: [76, 88]}

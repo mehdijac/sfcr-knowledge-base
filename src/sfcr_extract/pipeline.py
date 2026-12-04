@@ -33,7 +33,9 @@ def run_insurer(pdf_path: str | Path, insurer: str, output_root: Path = DEFAULT_
     return output_dir
 
 
-def run_year(year: int | str, assureurs_dir: Path = DEFAULT_ASSUREURS_DIR, output_root: Path = DEFAULT_OUTPUT_DIR) -> list[Path]:
+def run_year(
+    year: int | str, assureurs_dir: Path = DEFAULT_ASSUREURS_DIR, output_root: Path = DEFAULT_OUTPUT_DIR
+) -> list[Path]:
     """Run the full pipeline for every PDF under `assureurs_dir/{year}/`."""
     year_dir = Path(assureurs_dir) / str(year)
     pdf_paths = sorted(year_dir.glob("*.pdf"))

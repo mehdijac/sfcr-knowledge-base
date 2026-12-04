@@ -1,0 +1,30 @@
+# Retrieval evaluation set: question -> document and page(s) that hold the answer.
+# A question counts as found at rank k if one of the first k retrieved sources
+# covers one of the listed pages of the right document. Pages were checked by hand.
+questions:
+  # --- key figures (also answerable from the graph facts) ---
+  - {question: "Quel est le ratio de solvabilité d'AXA SA en 2022 ?", doc_id: axa-2022, pages: [9, 10, 68]}
+  - {question: "Quel est le montant du SCR de Cardif Assurance Vie au 31 décembre 2023 ?", doc_id: bnp-2023, pages: [6, 59]}
+  - {question: "Quel est le minimum de capital requis de Generali Vie ?", doc_id: generali-2023, pages: [79]}
+  - {question: "Combien s'élèvent les fonds propres éligibles de la MAIF pour couvrir le SCR ?", doc_id: maif-2023, pages: [94, 107]}
+  - {question: "Quel est le taux de couverture du MCR du groupe Groupama en 2023 ?", doc_id: groupama-2023, pages: [64, 67, 71]}
+  - {question: "Quel est le ratio de couverture du SCR de SCOR Europe SE fin 2023 ?", doc_id: scor-2023, pages: [72]}
+  - {question: "Quel est le ratio de solvabilité d'Allianz Vie en 2022 ?", doc_id: allianz-2022, pages: [7, 73]}
+  - {question: "Quel est le SCR de CAMCA Mutuelle en 2023 ?", doc_id: camca-2023, pages: [4, 34, 39, 44]}
+  - {question: "Quel est le ratio de solvabilité du groupe Coface au 31 décembre 2023 ?", doc_id: coface-2023, pages: [8, 9]}
+  - {question: "Quel est le ratio de couverture du MCR de Cardif Assurance Vie en 2022 ?", doc_id: bnp-2022, pages: [6, 62]}
+  # --- figures phrased without the metric's usual name ---
+  - {question: "Combien de capital AXA SA doit-elle détenir au titre de Solvabilité II en 2022 ?", doc_id: axa-2022, pages: [10, 68, 69]}
+  - {question: "De combien a évolué le besoin en capital de la MAIF entre 2022 et 2023 ?", doc_id: maif-2023, pages: [93, 94]}
+  # --- qualitative questions ---
+  # Section E.4 (p.80-84) describes the internal model vs. the standard formula.
+  - {question: "Generali Vie utilise-t-elle la formule standard pour calculer son SCR ?", doc_id: generali-2023, pages: [80, 81, 82, 83, 84]}
+  - {question: "SCOR Europe calcule-t-elle son SCR avec un modèle interne ?", doc_id: scor-2023, pages: [22, 23, 24, 26, 72, 76, 77]}
+  - {question: "Quels sont les principaux risques de souscription de la MAIF ?", doc_id: maif-2023, pages: [49, 50]}
+  - {question: "Quelle opération de fusion a concerné AXA SA en 2022 ?", doc_id: axa-2022, pages: [5, 6, 8]}
+  - {question: "Groupama applique-t-il une mesure transitoire sur les provisions techniques ?", doc_id: groupama-2023, pages: [9, 64, 65, 67, 71]}
+  - {question: "Quel est l'impact de la correction pour volatilité sur la solvabilité de CAMCA ?", doc_id: camca-2023, pages: [34]}
+  - {question: "Coface utilise-t-elle un modèle interne partiel ?", doc_id: coface-2023, pages: [9, 26, 33, 34, 41, 79, 87]}
+  - {question: "Quel est le rôle de la fonction actuarielle à la MAIF ?", doc_id: maif-2023, pages: [27, 28]}
+  - {question: "Comment Cardif Assurance Vie est-elle exposée au risque de rachat en 2023 ?", doc_id: bnp-2023, pages: [39]}
+  - {question: "Pourquoi SCOR Europe a-t-elle bénéficié d'une injection de capital ?", doc_id: scor-2023, pages: [6, 72, 77]}
