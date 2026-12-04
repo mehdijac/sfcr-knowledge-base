@@ -31,12 +31,6 @@ output/AXA_analysis/
 └── summary_report.txt
 ```
 
-The `legacy/notebooks/` folder keeps the original Colab notebooks as-is for
-reference. `docling-extract.ipynb` (an alternate Docling-based markdown
-extraction experiment, unrelated to the pipeline above) was intentionally
-left un-refactored — it references a function that was never defined in the
-notebook.
-
 ## Setup
 
 ### System dependencies

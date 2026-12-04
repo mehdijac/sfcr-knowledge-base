@@ -33,3 +33,6 @@ data/
 # Frontend
 frontend/node_modules/
 frontend/dist/
+
+# Original Colab notebooks: kept locally, not published
+legacy/

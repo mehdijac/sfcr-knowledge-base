@@ -3,6 +3,8 @@ name = "sfcr-extract"
 version = "0.1.0"
 description = "SFCR (Solvency II) reports to a knowledge graph and cited RAG answers, with OCR, extraction and retrieval evals"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Mehdi Yacoubi" }
 ]

@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/Ollama-local%20LLM-000000?logo=ollama&logoColor=white" alt="Ollama">
   <img src="https://img.shields.io/badge/SQLite-knowledge%20graph-003B57?logo=sqlite&logoColor=white" alt="SQLite">
   <img src="https://img.shields.io/badge/runs-100%25%20locally-16a34a" alt="Runs locally">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -43,6 +44,7 @@ stage of the pipeline is measured.**
 - [Command reference](#command-reference)
 - [Development](#development)
 - [Data notes](#data-notes)
+- [License](#license)
 
 ## What you can do
 
@@ -221,3 +223,8 @@ Data, caches and the SQLite base live in `data/` (git-ignored); PDFs in `Assureu
 - Matmut and SMACL refuse automated downloads, so they are not in `sources.yaml`.
 
 </details>
+
+## License
+
+[MIT](LICENSE). SFCR reports remain the property of their publishers: this repository only links to them
+(`sources.yaml`) and quotes a few figures for evaluation.
