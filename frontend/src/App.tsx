@@ -32,7 +32,10 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>SFCR Knowledge Base</h1>
+        <h1>
+          <img src="/logo.svg" alt="" className="logo" />
+          SFCR Knowledge Base
+        </h1>
         <nav>
           {TABS.map((t) => (
             <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(t.id)}>

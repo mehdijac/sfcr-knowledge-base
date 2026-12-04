@@ -24,7 +24,7 @@ export function KeyFigures({ onOpen }: { onOpen: (t: ViewTarget) => void }) {
         Valeurs extraites automatiquement (règles) puis élues par vote entre les mentions du rapport. Cliquez sur une
         valeur pour voir d’où elle vient.
       </p>
-      <table>
+      <table className="compact">
         <thead>
           <tr>
             <th>Entité</th>

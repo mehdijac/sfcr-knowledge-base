@@ -130,12 +130,16 @@ def _kb_command(args) -> None:
             print(f"{name:20s} {status}")
     elif args.command == "ingest":
         from sfcr_extract.kb.build import ingest_document
-        from sfcr_extract.kb.corpus import discover, load_manifest
+        from sfcr_extract.kb.corpus import PROJECT_ROOT, discover, load_manifest
         from sfcr_extract.kb.index import embed_missing
 
         docs = load_manifest() or discover()
         for d in docs:
             if args.doc and d.id not in args.doc:
+                continue
+            if not (PROJECT_ROOT / d.path).exists():
+                # PDFs are not versioned: a fresh clone only has those fetched from sources.yaml.
+                print(f"{d.id:22s} ignoré : {d.path} absent (ajoutez le PDF ou lancez `sfcr-extract fetch`)")
                 continue
             try:
                 ingest_document(conn, d, ocr_engine=args.ocr_engine, force=args.force)

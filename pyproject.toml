@@ -1,7 +1,7 @@
 [project]
 name = "sfcr-extract"
 version = "0.1.0"
-description = "OCR pipeline to extract text and tables from insurer SFCR reports (Surya layout/table detection + Tesseract/EasyOCR)"
+description = "SFCR (Solvency II) reports to a knowledge graph and cited RAG answers, with OCR, extraction and retrieval evals"
 readme = "README.md"
 authors = [
     { name = "Mehdi Yacoubi" }

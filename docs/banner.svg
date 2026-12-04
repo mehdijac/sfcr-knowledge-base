@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset=".55" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e40af"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".85" cy=".2" r=".6">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#sky)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#glow)"/>
+
+  <!-- faint knowledge graph in the background, right side -->
+  <g opacity=".22" stroke="#bfdbfe" stroke-width="1.6">
+    <line x1="930" y1="70" x2="1040" y2="130"/><line x1="1040" y1="130" x2="1160" y2="80"/>
+    <line x1="1040" y1="130" x2="1010" y2="230"/><line x1="1010" y1="230" x2="1130" y2="250"/>
+    <line x1="1160" y1="80" x2="1130" y2="250"/><line x1="930" y1="70" x2="880" y2="180"/>
+    <line x1="880" y1="180" x2="1010" y2="230"/><line x1="1160" y1="80" x2="1230" y2="170"/>
+  </g>
+  <g opacity=".35">
+    <circle cx="930" cy="70" r="7" fill="#93c5fd"/><circle cx="1040" cy="130" r="10" fill="#fb923c"/>
+    <circle cx="1160" cy="80" r="7" fill="#86efac"/><circle cx="1010" cy="230" r="8" fill="#93c5fd"/>
+    <circle cx="1130" cy="250" r="7" fill="#86efac"/><circle cx="880" cy="180" r="6" fill="#93c5fd"/>
+    <circle cx="1230" cy="170" r="6" fill="#fb923c"/>
+  </g>
+
+  <!-- logo -->
+  <g transform="translate(72 88) scale(1.5)">
+    <rect width="96" height="96" rx="22" fill="url(#tile)" stroke="#93c5fd" stroke-opacity=".5"/>
+    <path d="M24 16h34l14 14v50a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#fff" opacity=".96"/>
+    <path d="M58 16v10a4 4 0 0 0 4 4h10z" fill="#bfdbfe"/>
+    <rect x="28" y="28" width="22" height="4" rx="2" fill="#93c5fd"/>
+    <rect x="28" y="37" width="30" height="4" rx="2" fill="#cbd5e1"/>
+    <g stroke="#2563eb" stroke-width="2.6" stroke-linecap="round">
+      <line x1="34" y1="64" x2="48" y2="54"/><line x1="48" y1="54" x2="62" y2="64"/>
+      <line x1="34" y1="64" x2="62" y2="64"/><line x1="48" y1="54" x2="48" y2="74"/>
+    </g>
+    <circle cx="48" cy="54" r="5.5" fill="#f97316"/><circle cx="34" cy="64" r="4.5" fill="#2563eb"/>
+    <circle cx="62" cy="64" r="4.5" fill="#16a34a"/><circle cx="48" cy="74" r="4" fill="#2563eb"/>
+  </g>
+
+  <g font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="252" y="148" font-size="58" font-weight="700" fill="#ffffff" letter-spacing="-1">SFCR Knowledge Base</text>
+    <text x="254" y="194" font-size="24" fill="#bfdbfe">Rapports Solvabilité II → graphe de connaissances → réponses sourcées</text>
+    <g font-size="17" font-weight="600">
+      <rect x="254" y="222" width="132" height="34" rx="17" fill="#ffffff" fill-opacity=".12" stroke="#93c5fd" stroke-opacity=".5"/>
+      <text x="320" y="245" text-anchor="middle" fill="#e0f2fe">OCR + PDF</text>
+      <rect x="398" y="222" width="178" height="34" rx="17" fill="#ffffff" fill-opacity=".12" stroke="#93c5fd" stroke-opacity=".5"/>
+      <text x="487" y="245" text-anchor="middle" fill="#e0f2fe">Knowledge graph</text>
+      <rect x="588" y="222" width="152" height="34" rx="17" fill="#ffffff" fill-opacity=".12" stroke="#93c5fd" stroke-opacity=".5"/>
+      <text x="664" y="245" text-anchor="middle" fill="#e0f2fe">RAG citée</text>
+      <rect x="752" y="222" width="110" height="34" rx="17" fill="#f97316" fill-opacity=".9"/>
+      <text x="807" y="245" text-anchor="middle" fill="#ffffff">Ollama</text>
+    </g>
+  </g>
+</svg>

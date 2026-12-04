@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <!-- A report page whose lines turn into a small knowledge graph -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#bg)"/>
+  <path d="M24 16h34l14 14v50a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#fff" opacity=".96"/>
+  <path d="M58 16v10a4 4 0 0 0 4 4h10z" fill="#bfdbfe"/>
+  <rect x="28" y="28" width="22" height="4" rx="2" fill="#93c5fd"/>
+  <rect x="28" y="37" width="30" height="4" rx="2" fill="#cbd5e1"/>
+  <g stroke="#2563eb" stroke-width="2.6" stroke-linecap="round">
+    <line x1="34" y1="64" x2="48" y2="54"/>
+    <line x1="48" y1="54" x2="62" y2="64"/>
+    <line x1="34" y1="64" x2="62" y2="64"/>
+    <line x1="48" y1="54" x2="48" y2="74"/>
+  </g>
+  <circle cx="48" cy="54" r="5.5" fill="#f97316"/>
+  <circle cx="34" cy="64" r="4.5" fill="#2563eb"/>
+  <circle cx="62" cy="64" r="4.5" fill="#16a34a"/>
+  <circle cx="48" cy="74" r="4" fill="#2563eb"/>
+</svg>
