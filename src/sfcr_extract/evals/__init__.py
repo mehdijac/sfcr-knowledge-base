@@ -85,7 +85,6 @@ def image_coverage(page) -> float:
     return min(1.0, covered / area) if area else 0.0
 
 
-
 def eval_ocr(conn, pages_per_doc: int = 3, engines: tuple[str, ...] = ("tesseract",)) -> dict:
     import pymupdf
 
@@ -139,7 +138,15 @@ def eval_ocr(conn, pages_per_doc: int = 3, engines: tuple[str, ...] = ("tesserac
     result = {"summary": summary, "pages": per_page}
     with store.transaction(conn):
         for engine, s in summary.items():
-            store.log_run(conn, "eval:ocr", None, s["seconds"] * s["pages"], engine=engine, sec_per_page=s["seconds"], **{k: v for k, v in s.items() if k != "seconds"})
+            store.log_run(
+                conn,
+                "eval:ocr",
+                None,
+                s["seconds"] * s["pages"],
+                engine=engine,
+                sec_per_page=s["seconds"],
+                **{k: v for k, v in s.items() if k != "seconds"},
+            )
     return result
 
 
@@ -152,40 +159,38 @@ def _value_matches(pred: float, gold: float, unit: str) -> bool:
     return abs(pred - gold) <= max(0.005 * abs(gold), 0.06e6)  # 0.5% or rounding of a M€ figure
 
 
-def eval_facts(conn, gold_path: Path = EVAL_DIR / "gold_facts.yaml") -> dict:
-    gold = yaml.safe_load(gold_path.read_text())["facts"]
-    pred = {(r["doc_id"], r["metric"]): r for r in conn.execute("SELECT * FROM facts WHERE is_primary = 1").fetchall()}
+def _score_facts(gold: list[dict], pred: dict) -> tuple[dict, list[dict]]:
     gold_docs = {g["doc_id"] for g in gold}
+    gold_metrics = {g["metric"] for g in gold}
     rows, per_metric = [], {}
     for g in gold:
         p = pred.get((g["doc_id"], g["metric"]))
         ok = bool(p) and _value_matches(p["value"], g["value"], g["unit"])
-        page_ok = bool(p) and p["page"] in g.get("pages", [])
         rows.append(
             {
                 **g,
                 "predicted": p["value"] if p else None,
                 "pred_page": p["page"] if p else None,
                 "correct": ok,
-                "page_in_gold": page_ok,
+                "page_in_gold": bool(p) and p["page"] in g.get("pages", []),
             }
         )
         m = per_metric.setdefault(g["metric"], {"gold": 0, "correct": 0, "predicted": 0})
         m["gold"] += 1
         m["correct"] += ok
-    for (doc_id, metric), p in pred.items():
-        if doc_id in gold_docs:
+    # A prediction counts against precision only for documents and metrics the gold set covers.
+    for doc_id, metric in pred:
+        if doc_id in gold_docs and metric in gold_metrics:
             per_metric.setdefault(metric, {"gold": 0, "correct": 0, "predicted": 0})["predicted"] += 1
-
-    n_gold = len(gold)
-    n_pred = sum(1 for k in pred if k[0] in gold_docs and k[1] in {g["metric"] for g in gold})
+    n_pred = sum(1 for d, m in pred if d in gold_docs and m in gold_metrics)
     n_ok = sum(r["correct"] for r in rows)
     summary = {
-        "gold": n_gold,
+        "documents": len(gold_docs),
+        "gold": len(gold),
         "predicted": n_pred,
         "correct": n_ok,
         "precision": round(n_ok / max(1, n_pred), 4),
-        "recall": round(n_ok / max(1, n_gold), 4),
+        "recall": round(n_ok / max(1, len(gold)), 4),
         "per_metric": {
             k: v
             | {
@@ -195,8 +200,29 @@ def eval_facts(conn, gold_path: Path = EVAL_DIR / "gold_facts.yaml") -> dict:
             for k, v in per_metric.items()
         },
     }
+    return summary, rows
+
+
+def eval_facts(conn, gold_path: Path = EVAL_DIR / "gold_facts.yaml") -> dict:
+    """Score elected key figures against the gold set, overall and per split.
+
+    split "dev": reports the extraction rules were tuned on (optimistic score).
+    split "heldout": reports added afterwards and never used for tuning.
+    """
+    gold = yaml.safe_load(gold_path.read_text())["facts"]
+    for g in gold:
+        g.setdefault("split", "dev")
+    pred = {(r["doc_id"], r["metric"]): r for r in conn.execute("SELECT * FROM facts WHERE is_primary = 1").fetchall()}
+    summary, rows = _score_facts(gold, pred)
+    summary["splits"] = {
+        split: _score_facts([g for g in gold if g["split"] == split], pred)[0]
+        for split in sorted({g["split"] for g in gold})
+    }
     with store.transaction(conn):
-        store.log_run(conn, "eval:facts", None, 0.0, **{k: v for k, v in summary.items() if k != "per_metric"})
+        flat = {k: v for k, v in summary.items() if k not in ("per_metric", "splits")}
+        for split, sub in summary["splits"].items():
+            flat[f"{split}_precision"], flat[f"{split}_recall"] = sub["precision"], sub["recall"]
+        store.log_run(conn, "eval:facts", None, 0.0, **flat)
     return {"summary": summary, "rows": rows}
 
 

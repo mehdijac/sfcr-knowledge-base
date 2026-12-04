@@ -8,6 +8,7 @@ documents:
   entity: Allianz Vie
   fiscal_year: 2022
   duplicates: []
+  source_url: null
 - id: allianz-2023
   path: Assureurs/2023/ALLIANZ.pdf
   sha256: da698b4db3a8b06b36379234b0c34446fa843dbbcfa0e69075c407f96d3a076c
@@ -15,6 +16,7 @@ documents:
   entity: Allianz Vie
   fiscal_year: 2023
   duplicates: []
+  source_url: null
 - id: axa-2022
   path: Assureurs/2022/axa.pdf
   sha256: c18e4c078cd4f837c12d0dfa11379436f460df1d87aeef8e69de71341dc254db
@@ -23,6 +25,7 @@ documents:
   fiscal_year: 2022
   duplicates:
   - Assureurs/2023/AXA.pdf
+  source_url: null
 - id: bnp-2022
   path: Assureurs/2022/bnp.pdf
   sha256: d021b4748171a1dd8bc88f14706bc131a8d1cfd576ddb64620b00b9de0082576
@@ -30,6 +33,7 @@ documents:
   entity: Cardif Assurance Vie
   fiscal_year: 2022
   duplicates: []
+  source_url: null
 - id: bnp-2023
   path: Assureurs/2023/BNP.pdf
   sha256: 4cb468bb5a39c0363db13a11061f49c7c1df4a07e40828c8a5391e78b69c5c49
@@ -37,6 +41,7 @@ documents:
   entity: Cardif Assurance Vie
   fiscal_year: 2023
   duplicates: []
+  source_url: null
 - id: camca-2023
   path: Assureurs/2023/CAMCA.pdf
   sha256: ede2dae9942c17591af3bc53a5a350e2191528efc9ebc081d4f00d6bca2fbc6c
@@ -44,6 +49,23 @@ documents:
   entity: CAMCA Mutuelle
   fiscal_year: 2023
   duplicates: []
+  source_url: null
+- id: cnp-2023
+  path: Assureurs/2024/CNP.pdf
+  sha256: bb1d6a0c0aee7666988c0477492012b7c7b2e291c6e7077c8fe5d50ac80b28a4
+  insurer: CNP
+  entity: CNP Assurances
+  fiscal_year: 2023
+  duplicates: []
+  source_url: https://www.cnp.fr/cnp/content/download/11515/file/CNP-Assurances-SFCR-Solo-2023-VF.pdf
+- id: cnp-retraite-2023
+  path: Assureurs/2024/CNP_RETRAITE.pdf
+  sha256: d3e56d78c0a4cceabfd786738881099533a644bf119a34ccbd44206f12b687e4
+  insurer: CNP
+  entity: CNP Retraite
+  fiscal_year: 2023
+  duplicates: []
+  source_url: https://www.cnp.fr/cnp/content/download/11516/file/CNP%20Retraite-SFCR-2023-VF.pdf
 - id: coface-2023
   path: Assureurs/2023/COFACE.pdf
   sha256: 8cc4417085675aef6047890ab67debbedaa9bbbd121b499b97ac64c78d7c84a3
@@ -51,6 +73,7 @@ documents:
   entity: COFACE SA
   fiscal_year: 2023
   duplicates: []
+  source_url: null
 - id: generali-2023
   path: Assureurs/2023/GENERALI.pdf
   sha256: a3d06036b2d2f7cad3c567f888ead30e74ae21b3c592254d04e044505795abf2
@@ -58,6 +81,7 @@ documents:
   entity: Generali Vie
   fiscal_year: 2023
   duplicates: []
+  source_url: null
 - id: groupama-2023
   path: Assureurs/2023/GROUPAMA.pdf
   sha256: 75d97de88547ef3bf9187667f93896c07611954ca7b5abefbd4e9a9efc7d2b90
@@ -65,6 +89,23 @@ documents:
   entity: Groupe Groupama
   fiscal_year: 2023
   duplicates: []
+  source_url: null
+- id: maaf-2023
+  path: Assureurs/2024/MAAF.pdf
+  sha256: 091d7ae3c72bcbada8679687c208738cbbc67b9066e45baa07b46fd415cd9f0f
+  insurer: COVEA
+  entity: MAAF Assurances
+  fiscal_year: 2023
+  duplicates: []
+  source_url: https://www.covea.com/sites/default/files/2024-04/sfcr_maaf_assurances_2023.pdf
+- id: macsf-2023
+  path: Assureurs/2024/MACSF.pdf
+  sha256: 292b53af51fe474010ed7d63fd67a030457cb8f54c1329e1c167c18f8adfcfc0
+  insurer: MACSF
+  entity: Groupe MACSF
+  fiscal_year: 2023
+  duplicates: []
+  source_url: https://www.macsf.fr/groupe/content/download/4813/file/RAPPORT_SFCR_groupe_MACSF_2023.pdf
 - id: maif-2023
   path: Assureurs/2023/MAIF.pdf
   sha256: 60805ed07fbaaabef4410176f68efa98fc4c34d51655145922fd48d7a0c97701
@@ -72,6 +113,23 @@ documents:
   entity: MAIF
   fiscal_year: 2023
   duplicates: []
+  source_url: null
+- id: mma-vie-2023
+  path: Assureurs/2024/MMA_VIE.pdf
+  sha256: fdc7a2bc2facfb489d712163ca32538c43c3f1afa9720cc97a9d21423f96419a
+  insurer: COVEA
+  entity: MMA Vie Assurances Mutuelles
+  fiscal_year: 2023
+  duplicates: []
+  source_url: https://www.covea.com/sites/default/files/2024-04/sfcr_mma_vie_assurances_mutuelles_2023.pdf
+- id: predica-2023
+  path: Assureurs/2024/PREDICA.pdf
+  sha256: 480d14e2dee012151f48bdfed72cc6557b8c2c27398f3c989ed77e9cd5597e0e
+  insurer: CREDIT AGRICOLE
+  entity: Predica
+  fiscal_year: 2023
+  duplicates: []
+  source_url: https://ca-assurances.com/wp-content/uploads/PREDICA-RN-SFCR-2023-vdef-1.pdf
 - id: scor-2023
   path: Assureurs/2023/SCOR.pdf
   sha256: 60560afef4aacbaa80aa604632d322a55ee6b3f9de64ac394adb17f4a5d71e30
@@ -79,3 +137,12 @@ documents:
   entity: SCOR Europe SE
   fiscal_year: 2023
   duplicates: []
+  source_url: null
+- id: sogecap-2023
+  path: Assureurs/2024/SOGECAP.pdf
+  sha256: af4f2dd68c5f21bf64075ab073dc85bbba5de7250e7b2800ecb107817ca487ad
+  insurer: SOCIETE GENERALE
+  entity: Sogecap
+  fiscal_year: 2023
+  duplicates: []
+  source_url: https://www.assurances.societegenerale.com/uploads/tx_bisgnews/VF_Sogecap_entite_rssf_2023.pdf

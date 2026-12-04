@@ -68,3 +68,46 @@ facts:
   - {doc_id: scor-2023, metric: scr, unit: EUR, value: 61630000, pages: [72, 75, 88, 90, 91]}
   - {doc_id: scor-2023, metric: eligible_own_funds_scr, unit: EUR, value: 47194000, pages: [72, 88]}
   - {doc_id: scor-2023, metric: mcr, unit: EUR, value: 15408000, pages: [76, 88]}
+
+  # ===================================================================== held-out
+  # Reports downloaded with `sfcr-extract fetch` (sources.yaml) after the rules were
+  # tuned; never used to adjust them. Values read from the S.23.01 / S.25 / S.28
+  # templates and the E.2 narrative, cross-checked (own funds / SCR = ratio).
+  # First run on this split, before any change: precision 87.5 %, recall 70.0 % (21/30).
+  # CNP Retraite is excluded: it is an FRPS (Solvency I-style EMS coverage, no SCR/MCR).
+  # --- CNP Assurances 2023, solo (k€) ---
+  - {doc_id: cnp-2023, split: heldout, metric: solvency_ratio, unit: ratio, value: 2.70, pages: [148]}
+  - {doc_id: cnp-2023, split: heldout, metric: scr, unit: EUR, value: 13274371000, pages: [148]}
+  - {doc_id: cnp-2023, split: heldout, metric: eligible_own_funds_scr, unit: EUR, value: 35888586000, pages: [148]}
+  - {doc_id: cnp-2023, split: heldout, metric: mcr, unit: EUR, value: 5973467000, pages: [148]}
+  - {doc_id: cnp-2023, split: heldout, metric: mcr_ratio, unit: ratio, value: 5.30, pages: [148]}
+  # --- Predica 2023 (k€) ---
+  - {doc_id: predica-2023, split: heldout, metric: solvency_ratio, unit: ratio, value: 2.30, pages: [66]}
+  - {doc_id: predica-2023, split: heldout, metric: scr, unit: EUR, value: 9915697000, pages: [66]}
+  - {doc_id: predica-2023, split: heldout, metric: eligible_own_funds_scr, unit: EUR, value: 22802843000, pages: [66]}
+  - {doc_id: predica-2023, split: heldout, metric: mcr, unit: EUR, value: 4462064000, pages: [66]}
+  - {doc_id: predica-2023, split: heldout, metric: mcr_ratio, unit: ratio, value: 4.43, pages: [66]}
+  # --- Sogecap 2023 (€) ---
+  - {doc_id: sogecap-2023, split: heldout, metric: solvency_ratio, unit: ratio, value: 2.756, pages: [41]}
+  - {doc_id: sogecap-2023, split: heldout, metric: scr, unit: EUR, value: 3183404510, pages: [41]}
+  - {doc_id: sogecap-2023, split: heldout, metric: eligible_own_funds_scr, unit: EUR, value: 8771957853, pages: [41]}
+  - {doc_id: sogecap-2023, split: heldout, metric: mcr, unit: EUR, value: 1432532029, pages: [41]}
+  - {doc_id: sogecap-2023, split: heldout, metric: mcr_ratio, unit: ratio, value: 5.309, pages: [41]}
+  # --- MAAF Assurances 2023 (M€ narrative, k€ templates) ---
+  - {doc_id: maaf-2023, split: heldout, metric: solvency_ratio, unit: ratio, value: 4.83, pages: [43, 52]}
+  - {doc_id: maaf-2023, split: heldout, metric: scr, unit: EUR, value: 1820690000, pages: [5, 43, 52, 69, 71]}
+  - {doc_id: maaf-2023, split: heldout, metric: eligible_own_funds_scr, unit: EUR, value: 8793000000, pages: [43, 50, 51]}
+  - {doc_id: maaf-2023, split: heldout, metric: mcr, unit: EUR, value: 455172000, pages: [52, 71]}
+  - {doc_id: maaf-2023, split: heldout, metric: mcr_ratio, unit: ratio, value: 19.32, pages: [52]}
+  # --- Groupe MACSF 2023 (M€) ---
+  - {doc_id: macsf-2023, split: heldout, metric: solvency_ratio, unit: ratio, value: 2.94, pages: [59]}
+  - {doc_id: macsf-2023, split: heldout, metric: scr, unit: EUR, value: 1907200000, pages: [59]}
+  - {doc_id: macsf-2023, split: heldout, metric: eligible_own_funds_scr, unit: EUR, value: 5614700000, pages: [58, 68]}
+  - {doc_id: macsf-2023, split: heldout, metric: mcr, unit: EUR, value: 505500000, pages: [59]}
+  - {doc_id: macsf-2023, split: heldout, metric: mcr_ratio, unit: ratio, value: 11.11, pages: [59]}
+  # --- MMA Vie Assurances Mutuelles 2023 (k€) ---
+  - {doc_id: mma-vie-2023, split: heldout, metric: solvency_ratio, unit: ratio, value: 4.71, pages: [50, 60]}
+  - {doc_id: mma-vie-2023, split: heldout, metric: scr, unit: EUR, value: 643409000, pages: [5, 50, 61, 63]}
+  - {doc_id: mma-vie-2023, split: heldout, metric: eligible_own_funds_scr, unit: EUR, value: 3033273000, pages: [5, 49, 60]}
+  - {doc_id: mma-vie-2023, split: heldout, metric: mcr, unit: EUR, value: 160852000, pages: [50, 63]}
+  - {doc_id: mma-vie-2023, split: heldout, metric: mcr_ratio, unit: ratio, value: 18.86, pages: [50, 60]}

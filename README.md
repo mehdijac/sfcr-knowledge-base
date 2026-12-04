@@ -72,18 +72,30 @@ Set with `--llm` or `SFCR_LLM` (`provider[:model]`):
 - **Answers** – each answer reports whether its citations are valid and whether any number in it is
   absent from the cited sources (`checks` in the API response, badge in the UI).
 
-Current results on the 11-report corpus (M1, 8 GB):
+Current results on the 18-report corpus (M1, 8 GB). The gold set is split: 11 *dev* reports the
+extraction rules were tuned on, and 6 *held-out* reports fetched later from the web (`sources.yaml`).
 
 | Phase | Result |
 |---|---|
-| OCR (Tesseract, 30 digital pages) | CER 15.4 %, word F1 93.5 %, number recall 81.3 %, 2.4 s/page |
-| Reading via text layer | ~0.01 s/page; 2,761 passages; 99 %+ of passages assigned to an A–E section |
-| Key-figure extraction | precision 96.3 %, recall 100 % (52/52) |
-| Retrieval (22 questions) | recall@1 86.4 %, recall@3 100 %, MRR 0.93, 0.06 s/question |
+| OCR (Tesseract, 51 digital pages) | CER 19.7 %, word F1 93.6 %, number recall 84.9 %, 2.5 s/page |
+| Reading via text layer | ~0.01 s/page; 4,473 passages over 1,508 pages |
+| Key figures, dev (11 reports, 52 figures) | precision 96.3 %, recall 100 % |
+| Key figures, held-out (6 reports, 30 figures), **first run** | precision 87.5 %, recall 70.0 % |
+| Key figures, held-out, after generic fixes | precision 96.7 %, recall 96.7 % |
+| Retrieval (29 questions) | recall@1 86.2 %, recall@3 96.6 %, recall@5 100 %, MRR 0.92, 0.06 s/question |
 | Answer, `ollama:mistral` | ~100 s on CPU-bound M1 8 GB; citations checked automatically |
 
-Caveat: the extraction rules were tuned on these same 11 reports, so the extraction score is
-optimistic. A held-out set of reports is needed for an honest figure.
+The honest estimate for unseen reports is the **first held-out run** (70 % recall). The fixes it
+prompted were generic (ratio sentences wrapped over two lines, English decimal point, thin-space
+thousands separator, S.23.01 ratio rows given as fractions), but they were written after seeing
+those errors, so the second held-out score is optimistic too. Add new reports to keep a clean test.
+
+### Adding reports
+
+`sources.yaml` lists public SFCR PDFs; `uv run sfcr-extract fetch` downloads the missing ones into
+`Assureurs/<folder>/`, checks they are PDFs, and registers them in `corpus.yaml` with their entity and
+source URL. Then `uv run sfcr-extract ingest --doc <id>` and, to measure them, add hand-checked
+figures to `eval/gold_facts.yaml` with `split: heldout`.
 
 ### Data notes
 
@@ -92,6 +104,10 @@ optimistic. A held-out set of reports is needed for an honest figure.
 Its MCR figures (group has none) are the two false positives left in the extraction score.
 `Assureurs/2023/ALLIANZ.pdf` has fonts with broken word geometry: `parse.py` detects it (rebuilt
 text vs. plain text) and falls back to the PDF's own text blocks, rebuilding tables from line geometry.
+CNP Retraite is an FRPS (Solvency I-style EMS coverage, no SCR/MCR): it is searchable but has no gold
+figures. Sogecap's summary states *available* own funds (8,840 M€) next to the *eligible* ones in the
+S.23.01 template (8,772 M€); the extractor still picks the former, the one held-out error left.
+Matmut and SMACL refused automated downloads, so they are not in `sources.yaml`.
 
 ## Legacy pipeline: Surya OCR ensemble (GPU)
 

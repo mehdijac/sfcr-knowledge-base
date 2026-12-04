@@ -30,7 +30,14 @@ export function Performance() {
 
   const ocr = data.evals.ocr?.summary as Record<string, Record<string, number>> | undefined
   const facts = data.evals.facts?.summary as
-    | { precision: number; recall: number; gold: number; correct: number; per_metric: Record<string, Record<string, number>> }
+    | {
+        precision: number
+        recall: number
+        gold: number
+        correct: number
+        per_metric: Record<string, Record<string, number>>
+        splits?: Record<string, { precision: number; recall: number; gold: number; correct: number; documents: number }>
+      }
     | undefined
   const retrieval = data.evals.retrieval?.summary as Record<string, number> | undefined
 
@@ -69,6 +76,16 @@ export function Performance() {
               <Stat label="Rappel" value={pct(facts.recall)} />
               <Stat label="Corrects / attendus" value={`${facts.correct} / ${facts.gold}`} />
             </div>
+            {facts.splits && (
+              <p className="muted">
+                {Object.entries(facts.splits).map(([name, v]) => (
+                  <span key={name} style={{ marginRight: 24 }}>
+                    <b>{name === 'heldout' ? 'Rapports jamais vus (test)' : 'Rapports de réglage'}</b> : {v.documents} rapports,{' '}
+                    précision {pct(v.precision)}, rappel {pct(v.recall)} ({v.correct} / {v.gold})
+                  </span>
+                ))}
+              </p>
+            )}
             <table className="compact">
               <thead>
                 <tr><th>Indicateur</th><th className="num">Attendus</th><th className="num">Corrects</th><th className="num">Précision</th><th className="num">Rappel</th></tr>

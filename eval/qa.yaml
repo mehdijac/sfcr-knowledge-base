@@ -28,3 +28,11 @@ questions:
   - {question: "Quel est le rôle de la fonction actuarielle à la MAIF ?", doc_id: maif-2023, pages: [27, 28]}
   - {question: "Comment Cardif Assurance Vie est-elle exposée au risque de rachat en 2023 ?", doc_id: bnp-2023, pages: [39]}
   - {question: "Pourquoi SCOR Europe a-t-elle bénéficié d'une injection de capital ?", doc_id: scor-2023, pages: [6, 72, 77]}
+  # --- held-out reports (fetched from the web, never used for tuning) ---
+  - {question: "Quel est le ratio de solvabilité de CNP Assurances au 31 décembre 2023 ?", doc_id: cnp-2023, pages: [6, 148]}
+  - {question: "Quel est le SCR de Predica en 2023 ?", doc_id: predica-2023, pages: [5, 63, 66]}
+  - {question: "Quel est le taux de couverture du MCR de MAAF Assurances ?", doc_id: maaf-2023, pages: [52]}
+  - {question: "Combien s'élèvent les fonds propres éligibles du groupe MACSF ?", doc_id: macsf-2023, pages: [58, 68]}
+  - {question: "Comment a évolué le ratio de couverture du SCR de MMA Vie par rapport à 2022 ?", doc_id: mma-vie-2023, pages: [50]}
+  - {question: "Quel est le ratio de couverture du MCR de Sogecap ?", doc_id: sogecap-2023, pages: [5, 41]}
+  - {question: "Quelle exigence de marge de solvabilité s'applique à CNP Retraite ?", doc_id: cnp-retraite-2023, pages: [6, 77]}

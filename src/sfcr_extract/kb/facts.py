@@ -26,7 +26,8 @@ METRICS: dict[str, tuple[str, str]] = {
         (
             r"(taux\s+de\s+couverture\s+du\s+(MCR|minimum\s+de\s+capital)|ratio\s+de\s+couverture\s+du\s+(MCR|minimum)"
             r"|couverture\s+du\s+MCR|ratio\s+MCR|ratio\s+de\s+solvabilit[ée]\s+(li[ée]\s+au\s+)?MCR"
-            r"|ratio\s+[ée]l[ée]ments\s+[ée]ligibles\s*/\s*MCR)"
+            r"|ratio\s+[ée]l[ée]ments\s+[ée]ligibles\s*/\s*MCR"
+            r"|ratio\s+(de\s+)?fonds\s+propres\s+[ée]ligibles\s+sur\s+(le\s+)?(minimum\s+de\s+capital\s+requis|MCR))"
         ),
         "ratio",
     ),
@@ -34,7 +35,8 @@ METRICS: dict[str, tuple[str, str]] = {
         (
             r"(ratio\s+(de\s+)?solvabilit[ée](\s+(II|2))?(\s+(li[ée]\s+au\s+)?SCR)?|taux\s+de\s+couverture\s+du\s+(SCR|capital\s+de\s+solvabilit[ée])"
             r"|ratio\s+de\s+couverture\s+du\s+(SCR|capital\s+de\s+solvabilit[ée])|couverture\s+du\s+SCR|ratio\s+SCR"
-            r"|ratio\s+[ée]l[ée]ments\s+[ée]ligibles\s*/\s*SCR)"
+            r"|ratio\s+[ée]l[ée]ments\s+[ée]ligibles\s*/\s*SCR"
+            r"|ratio\s+(de\s+)?fonds\s+propres\s+[ée]ligibles\s+sur\s+(le\s+)?(capital\s+de\s+solvabilit[ée]\s+requis|SCR))"
         ),
         "ratio",
     ),
@@ -74,7 +76,9 @@ LABELS = {
     "mcr": "Minimum de capital requis (MCR)",
 }
 
-_NUMBER = re.compile(r"(?<![\w.,])(-?\d{1,3}(?:[   .]\d{3})+(?:,\d+)?|-?\d+(?:,\d+)?)(\s*%)?")
+_NUMBER = re.compile(
+    r"(?<![\w.,])(-?\d{1,3}(?:[    .]\d{3})+(?:,\d+)?(?![\d.])|-?\d+\.\d{1,2}(?![\d.])|-?\d+(?:,\d+)?)(\s*%)?"
+)
 _SCALES = [
     (re.compile(r"milliards?\s+d.?euros|\bMd\s?€|\bMds?\s?€|\bG€", re.IGNORECASE), 1e9),
     (
@@ -108,7 +112,9 @@ class FactCandidate:
 
 
 def parse_number(token: str) -> float:
-    return float(re.sub(r"[   .]", "", token).replace(",", "."))
+    if re.fullmatch(r"-?\d+\.\d{1,2}", token):
+        return float(token)  # English decimal point: "35.9" (thousands use 3-digit groups)
+    return float(re.sub(r"[    .]", "", token).replace(",", "."))
 
 
 def _scale_hits(text: str) -> list[tuple[int, float]]:
@@ -161,6 +167,8 @@ def _first_value(after_label: str, kind: str) -> tuple[float, str] | None:
                 continue  # a threshold ("au-dessus de 100 %"), not the reported ratio
             if pct and 10 <= value <= 3000:
                 return value / 100, m.group(0)
+            if not pct and re.search(r"R06[24]0\W*$", before) and 0.1 <= value <= 30:
+                return value, m.group(0)  # S.23.01 row R0620 / R0640: ratio given as a fraction
             continue
         if pct:
             return None  # first number after an amount label is a percentage: not our amount
@@ -234,8 +242,20 @@ def extract_from_chunks(
                         continue
                     if re.search(r"\bS\.\d\d\.\d\d", line):
                         continue  # QRT template title, not a value line
+                    after = line[m.end() :]
+                    nxt = chunk_lines[li + 1] if li + 1 < len(chunk_lines) else None
+                    # A ratio sentence wrapped onto the next line. Ratios only: their value must
+                    # carry a % in a plausible range, so a stray number further on is not taken.
+                    if (
+                        kind == "ratio"
+                        and nxt
+                        and nxt[0] is block
+                        and " | " not in line + nxt[1]
+                        and not after.rstrip().endswith((".", ":"))
+                    ):
+                        after += " " + nxt[1]
                     found = _value_for_year(line, m.end(), carry + lines[:li], fiscal_year, kind) or _first_value(
-                        line[m.end() :], kind
+                        after, kind
                     )
                     if not found:
                         continue

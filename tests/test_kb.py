@@ -125,3 +125,21 @@ def test_reconstruction_fidelity_detects_missing_words():
     blocks = [Block(1, (0, 0, 1, 1), "Allianz Vie est une société anonyme")]
     assert reconstruction_fidelity(blocks, "Allianz Vie est une société anonyme") == 1.0
     assert reconstruction_fidelity(blocks[:0], "Allianz Vie est une société anonyme") == 0.0
+
+
+def test_numbers_english_decimal_and_thin_space():
+    from sfcr_extract.kb.facts import _NUMBER
+
+    assert parse_number(_NUMBER.search("35.9 Md€").group(1)) == 35.9
+    assert parse_number(_NUMBER.search("31.12.2023").group(1)) == 31  # a date, not 31.12
+    assert parse_number(_NUMBER.search("est de 1 111 %").group(1)) == 1111
+
+
+def test_ratio_sentence_wrapped_over_two_lines():
+    text = (
+        "En 2023, le ratio de couverture du capital de solvabilité requis par les fonds propres éligibles de MMA\n"
+        "VIE Assurances Mutuelles se porte à 471% contre 472% à la clôture de l'exercice précédent."
+    )
+    pages = [PageResult(1, 600, 800, "native", 0.0, [Block(1, (0, 0, 500, 40), text)])]
+    facts = extract_from_chunks(chunk_pages(pages), {1: text})
+    assert [(f.metric, f.value) for f in facts] == [("solvency_ratio", 4.71)]

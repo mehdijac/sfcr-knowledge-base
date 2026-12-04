@@ -77,22 +77,36 @@ class AnswerResult:
 # ---------------------------------------------------------------- query understanding
 
 
+def _aliases(doc) -> set[str]:
+    """Names a question may use for a report: entity, insurer, and the id without its year ("mma vie")."""
+    stem = re.sub(r"-\d{4}(-b)?$", "", doc["id"]).replace("-", " ")
+    return {normalize(n) for n in (doc["entity"], doc["insurer"], stem) if n}
+
+
 def detect_filters(conn, question: str) -> dict:
     """Which documents and metrics the question is about, from names/years/keywords it contains."""
     q = normalize(question)
     docs = conn.execute("SELECT id, insurer, entity, fiscal_year FROM documents").fetchall()
 
-    def mentioned(name: str) -> bool:
-        n = normalize(name)
-        return bool(re.search(rf"\b{re.escape(n)}\b", q))
-
+    # Named reports. When one name is part of another ("cnp" in "cnp retraite"), keep the longer one.
+    hits = {d["id"]: [a for a in _aliases(d) if re.search(rf"\b{re.escape(a)}\b", q)] for d in docs}
+    all_hits = [a for found in hits.values() for a in found]
+    named = [d for d in docs if any(not any(a != b and a in b for b in all_hits) for a in hits[d["id"]])]
     years = {int(y) for y in re.findall(r"\b(20[12]\d)\b", q)}
-    named = [d for d in docs if mentioned(d["insurer"]) or mentioned(d["entity"])]
     selected = [d for d in (named or docs) if not years or d["fiscal_year"] in years]
+    if named and not selected:
+        selected = named  # "par rapport à 2022": a comparison year the named report covers itself
     # A year with no named insurer still narrows the corpus; nothing at all -> search everything.
     doc_ids = [d["id"] for d in selected] if (named or years) else None
 
-    metrics = [m for m, (rx, _) in METRICS.items() if re.search(rx, question, re.IGNORECASE)]
+    # Metrics, dropping one whose every mention sits inside a longer one ("MCR" in "couverture du MCR").
+    spans = {m: [x.span() for x in re.finditer(rx, question, re.IGNORECASE)] for m, (rx, _) in METRICS.items()}
+    spans = {m: sp for m, sp in spans.items() if sp}
+
+    def inside(span, other_metric):
+        return any(s <= span[0] and span[1] <= e and (s, e) != span for s, e in spans[other_metric])
+
+    metrics = [m for m, sp in spans.items() if not all(any(inside(x, o) for o in spans if o != m) for x in sp)]
     if re.search(r"\bsolvabilit|\bratio\b|couverture", q) and not metrics:
         metrics = ["solvency_ratio"]
     return {"doc_ids": doc_ids, "years": sorted(years), "metrics": metrics}
@@ -113,8 +127,9 @@ def retrieve(conn, index: HybridIndex, question: str, k: int = 8) -> tuple[list[
             params += filters["doc_ids"]
         rows = conn.execute(
             f"SELECT f.*, d.entity, d.fiscal_year, c.section FROM facts f JOIN documents d ON d.id = f.doc_id "
-            f"LEFT JOIN chunks c ON c.id = f.chunk_id WHERE {where} ORDER BY d.entity, d.fiscal_year LIMIT 30",
-            params,
+            f"LEFT JOIN chunks c ON c.id = f.chunk_id WHERE {where} ORDER BY d.entity, d.fiscal_year, "
+            f"instr(?, f.metric) LIMIT 30",
+            [*params, ",".join(filters["metrics"])],  # facts in the order the question asks for them
         ).fetchall()
         for r in rows:
             text = (

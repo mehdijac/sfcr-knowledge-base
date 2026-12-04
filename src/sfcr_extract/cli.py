@@ -60,6 +60,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_disc = sub.add_parser("discover", help="scan Assureurs/ and update corpus.yaml", parents=[common])
     p_disc.add_argument("--assureurs-dir", type=Path, default=DEFAULT_ASSUREURS_DIR)
 
+    p_fetch = sub.add_parser("fetch", help="download the public reports in sources.yaml", parents=[common])
+    p_fetch.add_argument("--sources", type=Path, default=None)
+
     p_ing = sub.add_parser("ingest", help="parse + chunk + extract facts + graph + embeddings", parents=[common])
     p_ing.add_argument("--doc", action="append", help="only these document ids (repeatable)")
     p_ing.add_argument("--ocr-engine", default="tesseract", choices=["tesseract", "surya"])
@@ -120,6 +123,11 @@ def _kb_command(args) -> None:
         for d in discover(args.assureurs_dir):
             dup = f"  (doublons : {', '.join(d.duplicates)})" if d.duplicates else ""
             print(f"{d.id:22s} {d.entity:20s} exercice {d.fiscal_year}  {d.path}{dup}")
+    elif args.command == "fetch":
+        from sfcr_extract.kb.fetch import DEFAULT_SOURCES, fetch
+
+        for name, status in fetch(args.sources or DEFAULT_SOURCES):
+            print(f"{name:20s} {status}")
     elif args.command == "ingest":
         from sfcr_extract.kb.build import ingest_document
         from sfcr_extract.kb.corpus import discover, load_manifest
@@ -158,7 +166,7 @@ def _kb_command(args) -> None:
         uvicorn.run("sfcr_extract.api.app:app", host=args.host, port=args.port)
 
 
-KB_COMMANDS = {"discover", "ingest", "ask", "resume", "eval", "serve"}
+KB_COMMANDS = {"discover", "fetch", "ingest", "ask", "resume", "eval", "serve"}
 
 
 def main(argv: list[str] | None = None) -> None:

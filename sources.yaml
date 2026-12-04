@@ -1,0 +1,19 @@
+# Public SFCR reports downloaded by `sfcr-extract fetch` into Assureurs/<folder>/<file>.
+# folder = year the report was collected (published), like the hand-collected ones.
+# Matmut (TLS reset) and SMACL (403 to automated clients) could not be fetched.
+# These reports were never used to tune the extraction rules: they form the held-out set.
+reports:
+  - {file: CNP.pdf, folder: 2024, insurer: CNP, entity: CNP Assurances,
+     url: "https://www.cnp.fr/cnp/content/download/11515/file/CNP-Assurances-SFCR-Solo-2023-VF.pdf"}
+  - {file: PREDICA.pdf, folder: 2024, insurer: CREDIT AGRICOLE, entity: Predica,
+     url: "https://ca-assurances.com/wp-content/uploads/PREDICA-RN-SFCR-2023-vdef-1.pdf"}
+  - {file: SOGECAP.pdf, folder: 2024, insurer: SOCIETE GENERALE, entity: Sogecap,
+     url: "https://www.assurances.societegenerale.com/uploads/tx_bisgnews/VF_Sogecap_entite_rssf_2023.pdf"}
+  - {file: MAAF.pdf, folder: 2024, insurer: COVEA, entity: MAAF Assurances,
+     url: "https://www.covea.com/sites/default/files/2024-04/sfcr_maaf_assurances_2023.pdf"}
+  - {file: MACSF.pdf, folder: 2024, insurer: MACSF, entity: Groupe MACSF,
+     url: "https://www.macsf.fr/groupe/content/download/4813/file/RAPPORT_SFCR_groupe_MACSF_2023.pdf"}
+  - {file: MMA_VIE.pdf, folder: 2024, insurer: COVEA, entity: MMA Vie Assurances Mutuelles,
+     url: "https://www.covea.com/sites/default/files/2024-04/sfcr_mma_vie_assurances_mutuelles_2023.pdf"}
+  - {file: CNP_RETRAITE.pdf, folder: 2024, insurer: CNP, entity: CNP Retraite,
+     url: "https://www.cnp.fr/cnp/content/download/11516/file/CNP%20Retraite-SFCR-2023-VF.pdf"}

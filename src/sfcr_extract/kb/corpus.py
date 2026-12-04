@@ -14,7 +14,7 @@ import hashlib
 import logging
 import re
 from collections import Counter
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import yaml
@@ -42,7 +42,8 @@ class CorpusDoc:
     insurer: str
     entity: str
     fiscal_year: int | None
-    duplicates: list[str]
+    duplicates: list[str] = field(default_factory=list)
+    source_url: str | None = None  # where the PDF was downloaded from (sfcr-extract fetch)
 
 
 def sha256_file(path: Path) -> str:
